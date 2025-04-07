@@ -46,4 +46,4 @@ We follow a three-level branching strategy:
 
 ---
 
-See our [README](../../README.md) for versioning and release information.
+See our [README](../../blob/main/README.md) for versioning and release information.
