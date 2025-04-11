@@ -1,4 +1,4 @@
-[Home](../../wiki)
+[Home](../wiki)
 1. [Development workflow](../wiki/Development-Workflow)
 2. Models
     1. Additive uncertainty on observed values
