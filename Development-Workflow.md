@@ -1,12 +1,10 @@
-# Development Workflow
-
 We follow a three-level branching strategy:
 
 1. **`main` branch**: Contains stable, production-ready code. Each release is tagged here using semantic versioning.
 2. **`dev` branch**: Where the active development of the next version happens.
 3. **`feature/*` branches**: Created for individual features or tasks. Once a feature is complete, it is merged back into `dev`.
 
-### Workflow Steps:
+# Workflow Steps:
 
 1. **Start a New Feature**: 
    - Create a feature branch from `dev`. 
@@ -36,7 +34,7 @@ We follow a three-level branching strategy:
 7. **Publish the Release**:
    - Publish the release on GitHub, and update relevant documentation (e.g., in the README.md).
 
-### Best Practices:
+# Best Practices:
 - Regularly sync your feature branches with `dev` to minimize merge conflicts.
 - Commit often with meaningful commit messages.
 - Perform code reviews before merging a feature into `dev`.
