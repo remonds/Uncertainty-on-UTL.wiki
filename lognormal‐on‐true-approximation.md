@@ -9,187 +9,79 @@ This document describes a simplified model for representing measurement uncertai
 ### 1. Definitions
 
 Let\
-  $`\quad\begin{align}
-    i \in \{1, …, n\}  &\text{index for measurements}       \\
-    j \in \{1, …, M\}  &\text{index for Monte Carlo trials} 
-  \end{align}`$
+$`\quad\begin{align}
+i \in \{1, \dots, n\}  &\text{index for measurements}       \\
+j \in \{1, \dots, M\}  &\text{index for Monte Carlo trials}
+\end{align}`$
 
 Random variables\
-  $`\quad\begin{align}
-    TWA_{obs,i}  &\text{random variable representing possible observations of the true value}  \\
-    E_i          &\text{lognormally distributed random variable representing the relative error}
-  \end{align}`$
+$`\quad\begin{align}
+TWA_{obs,i}  &\text{random variable representing possible observations of the true value}  \\
+E_i          &\text{lognormally distributed random variable representing the relative error}
+\end{align}`$
 
 Realisations\
-  $`\quad\begin{align}
-    twa_{obs,i}           &\text{a realisation of }TWA_{obs,i}                         \\
-    twa_{true,i}          &\text{the unknown true value for measurement }i             \\  
-    \varepsilon_{i,j}     &\text{a realisation of }E_i \text{ in trial }j              \\  
-    twa_{true,i,j}        &\text{simulated true value in trial }j \text{ for measurement }i
-  \end{align}`$
+$`\quad\begin{align}
+twa_{obs,i}         &\text{a realisation of } TWA_{obs,i}                          \\
+twa_{true,i}        &\text{the unknown true value for measurement } i              \\
+\varepsilon_{i,j}  &\text{a realisation of } E_i \text{ in trial } j              \\
+twa_{true,i,j}      &\text{simulated true value in trial } j \text{ for measurement } i
+\end{align}`$
 
 Model parameter\
-  $`\quad\begin{align}
-    CV_{t,i} &\text{  coefficient of variation representing relative uncertainty}            
-  \end{align}`$\
-  $`\quad\; CV_{t,i} = \dfrac{\text{total standard uncertainty on measurement } i}{twa_{obs,i}} \qquad\qquad\qquad (1) `$
-
-***
-***
-***
-# Measurement uncertainty model based on the lognormal-on-true approximation
-
-## Abstract
-
-This document describes a simplified model for representing measurement uncertainty in occupational exposure assessment. The model assumes a lognormal distribution of relative error centered on the unknown true value and derives the resulting bias in simulated true values when conditioning on an observed measurement. While the formulation does not rigorously respect the direction of uncertainty propagation, it provides a transparent approximation useful for Monte Carlo simulations under regulatory uncertainty constraints.
-
----
-
-### 1. Definitions
-
-Let  
 $`\quad\begin{align}
-i \in \{1, \dots, n\} \quad & \text{index for measurements} \qquad (1) \\
-j \in \{1, \dots, M\} \quad & \text{index for Monte Carlo trials}
-\end{align}`$
-
-Random variables  
-$`\quad\begin{align}
-TWA_{\text{obs},i} \quad & \text{random variable representing possible observations of the true value} \\
-E_i \quad                & \text{lognormally distributed random variable representing the relative error}
-\end{align}`$
-
-Realisations  
-$`\quad\begin{align}
-twa_{\text{obs},i} \quad        & \text{a realisation of } TWA_{\text{obs},i} \\
-twa_{\text{true},i} \quad       & \text{the unknown true value for measurement } i \\
-\varepsilon_{i,j} \quad         & \text{a realisation of } E_i \text{ in trial } j \\
-twa_{\text{true},i,j} \quad     & \text{simulated true value in trial } j \text{ for measurement } i
-\end{align}`$
-
-Model parameter  
-$`\quad CV_{t,i} = \frac{\text{total standard uncertainty on measurement } i}{twa_{\text{obs},i}} \qquad (2)`$
+CV_{t,i} &\text{coefficient of variation representing relative uncertainty}
+\end{align}`$\
+$`\quad\; CV_{t,i} = \dfrac{\text{total standard uncertainty on measurement } i}{twa_{obs,i}} \qquad (1)`$
 
 ---
 
-Let me know if you’d like me to continue formatting the next sections (`2. Lognormal-on-true model`, `3. Expected bias`, etc.) in the same style.
+### 2. Lognormal-on-true model
 
-***
-***
-***
+The idealised form of the uncertainty model is:\
+$`\quad TWA_{obs,i} = twa_{true,i} \cdot E_i \qquad\qquad\qquad\qquad\qquad\qquad\qquad (2)`$
 
+with distribution:\
+$`\quad E_i \sim \text{Lognormal}(\mu_i, \sigma_i^2) \qquad\qquad\qquad\qquad\qquad\qquad\qquad\;\,(3)`$
 
+Parameters derived from $CV_{t,i}$:\
+$`\quad \sigma_i = \sqrt{\ln(1 + CV_{t,i}^2)} \qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad (4)`$\
+$`\quad \mu_i = -\dfrac{1}{2} \ln(1 + CV_{t,i}^2) \qquad\qquad\qquad\qquad\qquad\qquad\qquad\quad(5)`$
 
+The observation is a realisation:\
+$`\quad twa_{obs,i} \in TWA_{obs,i} \qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad(6)`$
 
+Substituting the model:\
+$`\quad twa_{obs,i} \in twa_{true,i} \cdot E_i \qquad\qquad\qquad\qquad\qquad\qquad\qquad\;\, (7)`$\
+$`\quad twa_{obs,i} = twa_{true,i} \cdot \varepsilon_{i,j} \qquad\qquad\qquad\qquad\qquad\qquad\qquad (8)`$\
+$`\quad \varepsilon_{i,j} \in E_i \sim \text{Lognormal}(\mu_i, \sigma_i^2) \qquad\qquad\qquad\qquad\qquad\qquad (9)`$
 
+Solving for the true value:\
+$`\quad twa_{true,i,j} = \dfrac{twa_{obs,i}}{\varepsilon_{i,j}} \qquad\qquad\qquad\qquad\qquad\qquad\qquad\quad (10)`$
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Model parameter**  
-  *CV*<sub>t,i</sub>  coefficient of variation representing relative uncertainty:
-
-  $CV_{t,i} = \dfrac{\text{total standard uncertainty on measurement } i}{twa_{obs,i}} \qquad (1)$
+While this model uses lognormal uncertainty correctly, it implicitly centers the simulated true values on the observation $twa_{obs,i}$, rather than the unknown true value.
 
 ---
 
-## 2. Lognormal-on-true model
+### 3. Expected bias
 
-The idealised form of the uncertainty model is:
+The expected value of the random variable $TWA_{true,i}$ is:\
+$`\quad \mathbb{E}\left[ TWA_{true,i} \right] = twa_{obs,i} \cdot \mathbb{E}\left[ \dfrac{1}{E_i} \right] \qquad\qquad\qquad\qquad\qquad (11)`$
 
-  $TWA_{obs,i} = twa_{true,i} \cdot E_i \qquad (2)$
+Let:\
+$`\quad Y = \ln(E_i) \sim \mathcal{N}(\mu_i, \sigma_i^2) \qquad\qquad\qquad\qquad\qquad\qquad\qquad\;\;(12)`$
 
-with:
+Then:\
+$`\quad \mathbb{E}\left[ \dfrac{1}{E_i} \right] = \mathbb{E}\left[ e^{-Y} \right] = e^{-\mu_i + \frac{1}{2} \sigma_i^2} \qquad\qquad\qquad\qquad\qquad\quad\; (13)`$
 
-  $E_i \sim \text{Lognormal}(\mu_i, \sigma_i^2) \qquad (3)$
+Substituting $\mu_i = -\dfrac{1}{2} \sigma_i^2$:\
+$`\quad \mathbb{E}\left[ \dfrac{1}{E_i} \right] = e^{\sigma_i^2} \qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\;\;(14)`$
 
-Parameters of the distribution:
+Therefore:\
+$`\quad \mathbb{E}\left[ TWA_{true,i} \right] = twa_{obs,i} \cdot e^{\sigma_i^2} \qquad\qquad\qquad\qquad\qquad\qquad (15)`$
 
-  $\sigma_i = \sqrt{\ln(1 + CV_{t,i}^2)} \qquad (4)$  
-  $\mu_i = -\dfrac{1}{2} \ln(1 + CV_{t,i}^^2) \qquad (5)$
-
-The observation is a realisation of the random variable:
-
-  $twa_{obs,i} \in TWA_{obs,i} \qquad (6)$
-
-Substituting gives:
-
-  $twa_{obs,i} \in twa_{true,i} \cdot E_i \qquad (7)$  
-  $twa_{obs,i} = twa_{true,i} \cdot \varepsilon_{i,j} \qquad (8)$  
-  $\varepsilon_{i,j} \in E_i \sim \text{Lognormal}(\mu_i, \sigma_i^2) \qquad (9)$
-
-Solving for the true value:
-
-  $twa_{true,i,j} = \dfrac{twa_{obs,i}}{\varepsilon_{i,j}} \qquad (10)$
-
-While this model uses lognormal uncertainty correctly, it implicitly centers the simulated true values on the observation *twa*<sub>obs,i</sub>, rather than the unknown true value.
-
----
-
-## 3. Expected bias
-
-The expected value of the random variable *TWA*<sub>true,i</sub> is:
-
-  $\mathbb{E}\left[ TWA_{true,i} \right] = twa_{obs,i} \cdot \mathbb{E}\left[ \dfrac{1}{E_i} \right] \qquad (11)$
-
-Let:
-
-  $Y = \ln(E_i) \sim \mathcal{N}(\mu_i, \sigma_i^2) \qquad (12)$
-
-Then:
-
-  $\mathbb{E}\left[ \dfrac{1}{E_i} \right] = \mathbb{E}\left[ e^{-Y} \right] = e^{-\mu_i + \frac{1}{2} \sigma_i^2} \qquad (13)$
-
-Substituting $\mu_i = -\dfrac{1}{2} \sigma_i^2$:
-
-  $\mathbb{E}\left[ \dfrac{1}{E_i} \right] = e^{\sigma_i^2} \qquad (14)$
-
-Therefore:
-
-  $\mathbb{E}\left[ TWA_{true,i} \right] = twa_{obs,i} \cdot e^{\sigma_i^2} \qquad (15)$
-
-This results in a relative bias:
-
-  $\text{Bias factor} = \dfrac{\mathbb{E}[TWA_{true,i}]}{twa_{true,i}} \approx e^{\sigma_i^2} \qquad (16)$
+This results in a relative bias:\
+$`\quad \text{Bias factor} = \dfrac{\mathbb{E}[TWA_{true,i}]}{twa_{true,i}} \approx e^{\sigma_i^2} = 1 + CV_{t,i}^2 \qquad\qquad\quad\;\:(16)`$
 
 > The approximation assumes $twa_{obs,i} \approx twa_{true,i}$, which is reasonable when $CV_{t,i}$ is small.
 
@@ -204,7 +96,7 @@ Typical values:
 
 ---
 
-## 4. Practical stance
+### 4. Practical stance
 
 Despite its conceptual limitations, the lognormal-on-true model is retained because:
 
@@ -214,6 +106,3 @@ Despite its conceptual limitations, the lognormal-on-true model is retained beca
 
 Until a more formally correct approach is implemented (e.g. Bayesian inference), this approximation is considered a transparent and acceptable solution.
 
-***
-
-***
