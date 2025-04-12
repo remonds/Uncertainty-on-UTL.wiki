@@ -49,12 +49,14 @@ $`\quad \sigma_i = \sqrt{\ln(1 + CV_{t,i}^2)} \qquad\qquad\qquad\qquad\qquad\qqu
 $`\quad \mu_i = -\dfrac{1}{2} \ln(1 + CV_{t,i}^2) \qquad\qquad\qquad\qquad\qquad\qquad\qquad\quad(5)`$
 
 The observation is a realisation:\
-$`\quad twa_{obs,i} \in TWA_{obs,i} \qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad(6)`$
+$`\quad\begin{align}
+twa_{obs,i}       &\in TWA_{obs,i} \qquad\qquad\qquad\qquad\qquad\qquad\qquad\quad (6)   \\
+\varepsilon_{i,j} &\in E_i \sim \text{Lognormal}(\mu_i, \sigma_i^2) \qquad\qquad\qquad\qquad\quad (7)
+\end{align}`$
 
 Substituting the model:\
-$`\quad twa_{obs,i} \in twa_{true,i} \cdot E_i \qquad\qquad\qquad\qquad\qquad\qquad\qquad\;\, (7)`$\
-$`\quad twa_{obs,i} = twa_{true,i} \cdot \varepsilon_{i,j} \qquad\qquad\qquad\qquad\qquad\qquad\qquad (8)`$\
-$`\quad \varepsilon_{i,j} \in E_i \sim \text{Lognormal}(\mu_i, \sigma_i^2) \qquad\qquad\qquad\qquad\qquad\qquad (9)`$
+$`\quad twa_{obs,i} \in twa_{true,i} \cdot E_i \qquad\qquad\qquad\qquad\qquad\qquad\qquad\;\, (8)`$\
+$`\quad twa_{obs,i} = twa_{true,i} \cdot \varepsilon_{i,j} \qquad\qquad\qquad\qquad\qquad\qquad\qquad (9)`$
 
 Solving for the true value:\
 $`\quad twa_{true,i,j} = \dfrac{twa_{obs,i}}{\varepsilon_{i,j}} \qquad\qquad\qquad\qquad\qquad\qquad\qquad\quad (10)`$
