@@ -1,4 +1,4 @@
-# Measurement uncertainty model based on the lognormal-on-true approximation
+# Measurement uncertainty model based on the "Lognormal uncertainty centered on true values" approximation
 
 ## Abstract
 
